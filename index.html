@@ -1,10 +1,284 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<title>My First Web Page</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Heat Wave Prediction System</title>
+  <style>
+    :root{
+      --bg1:#d9f0ff;
+      --bg2:#ffffff;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#475569;
+      --border:#dbe3f3;
+      --blue:#2563eb;
+      --blue2:#1d4ed8;
+      --focus:rgba(37,99,235,.22);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --danger:#ef4444;
+      --btnGray:#e5e7eb;
+      --btnGrayText:#111827;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 70%);
+    }
+
+    header{
+      padding: 26px 16px 0;
+      text-align:center;
+    }
+
+    .titleRow{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      margin-bottom: 8px;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(22px, 3.2vw, 30px);
+      letter-spacing:.2px;
+    }
+
+    .subtitle{
+      margin: 0 auto;
+      max-width: 780px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14.5px;
+    }
+
+    .page{
+      width: min(600px, 100%);
+      margin: 24px auto 0;
+      padding: 0 14px 26px;
+    }
+
+    .card{
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      border: 1px solid rgba(37,99,235,.08);
+    }
+
+    form{ margin-top: 8px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .field{ margin-bottom: 20px; }
+
+    label{
+      display:block;
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #111827;
+      font-weight: 700;
+    }
+
+    .req{
+      color: var(--danger);
+      font-weight: 900;
+      margin-left: 3px;
+    }
+
+    input,
+    select{
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      outline: none;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    input::placeholder{ color:#94a3b8; }
+
+    input:focus,
+    select:focus{
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+
+    .actions{
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      justify-content:flex-start;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .btn{
+      border-radius: 12px;
+      border: none;
+      padding: 12px 16px;
+      font-weight: 900;
+      cursor:pointer;
+      transition: transform .08s ease, background-color .15s ease, box-shadow .15s ease;
+      letter-spacing: .2px;
+      text-align:center;
+      min-width: 190px;
+    }
+
+    .btn-primary{
+      background: var(--blue);
+      color:#fff;
+      box-shadow: 0 8px 18px rgba(37,99,235,.22);
+    }
+
+    .btn-primary:hover{
+      background: var(--blue2);
+      box-shadow: 0 10px 22px rgba(29,78,216,.28);
+    }
+
+    .btn-primary:active{ transform: translateY(1px); }
+
+    .btn-gray{
+      background: var(--btnGray);
+      color: var(--btnGrayText);
+      border: 1px solid rgba(17,24,39,.12);
+    }
+
+    .btn-gray:hover{ background:#d1d5db; }
+    .btn-gray:active{ transform: translateY(1px); }
+
+    footer{
+      text-align:center;
+      color:#64748b;
+      padding: 18px 16px 28px;
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
-<h1>Welcome to GitHub Lab</h1>
-<p>This is a sample web page created for Git operations.</p>
+  <header>
+    <div class="titleRow">
+      <span aria-hidden="true">🔥</span>
+      <h1>Heat Wave Prediction System</h1>
+    </div>
+    <p class="subtitle">Enter weather parameters to predict the possibility of a heat wave.</p>
+  </header>
+
+  <main class="page">
+    <section class="card" aria-label="Heat Wave Prediction Form">
+      <form action="#" method="post">
+        <div class="grid">
+          <div class="field">
+            <label for="city">City Name<span class="req" aria-hidden="true">*</span></label>
+            <input id="city" name="city" type="text" placeholder="e.g., Mumbai" required />
+          </div>
+
+          <div class="field">
+            <label for="date">Date<span class="req" aria-hidden="true">*</span></label>
+            <input id="date" name="date" type="date" required />
+          </div>
+
+          <div class="field">
+            <label for="tmax">Maximum Temperature (°C)<span class="req" aria-hidden="true">*</span></label>
+            <input id="tmax" name="tmax" type="number" step="0.1" placeholder="e.g., 42.5" required />
+          </div>
+
+          <div class="field">
+            <label for="tmin">Minimum Temperature (°C)<span class="req" aria-hidden="true">*</span></label>
+            <input id="tmin" name="tmin" type="number" step="0.1" placeholder="e.g., 30.2" required />
+          </div>
+
+          <div class="field">
+            <label for="tavg">Average Temperature (°C)<span class="req" aria-hidden="true">*</span></label>
+            <input id="tavg" name="tavg" type="number" step="0.1" placeholder="e.g., 36.3" required />
+          </div>
+
+          <div class="field">
+            <label for="humidity">Relative Humidity (%)<span class="req" aria-hidden="true">*</span></label>
+            <input id="humidity" name="humidity" type="number" step="1" placeholder="e.g., 72" required />
+          </div>
+
+          <div class="field">
+            <label for="wind">Wind Speed (km/h)<span class="req" aria-hidden="true">*</span></label>
+            <input id="wind" name="wind" type="number" step="0.1" placeholder="e.g., 15.4" required />
+          </div>
+
+          <div class="field">
+            <label for="pressure">Atmospheric Pressure (hPa)<span class="req" aria-hidden="true">*</span></label>
+            <input id="pressure" name="pressure" type="number" step="1" placeholder="e.g., 1013" required />
+          </div>
+
+          <div class="field">
+            <label for="uv">UV Index<span class="req" aria-hidden="true">*</span></label>
+            <input id="uv" name="uv" type="number" step="0.1" placeholder="e.g., 8" required />
+          </div>
+
+          <div class="field">
+            <label for="heatIndex">Heat Index (°C)<span class="req" aria-hidden="true">*</span></label>
+            <input id="heatIndex" name="heatIndex" type="number" step="0.1" placeholder="e.g., 44.1" required />
+          </div>
+
+          <div class="field">
+            <label for="cloud">Cloud Cover (%)<span class="req" aria-hidden="true">*</span></label>
+            <input id="cloud" name="cloud" type="number" step="1" placeholder="e.g., 35" required />
+          </div>
+
+          <div class="field">
+            <label for="rain">Rainfall (mm)<span class="req" aria-hidden="true">*</span></label>
+            <input id="rain" name="rain" type="number" step="0.1" placeholder="e.g., 12.5" required />
+          </div>
+
+          <div class="field">
+            <label for="solar">Solar Radiation (W/m²)<span class="req" aria-hidden="true">*</span></label>
+            <input id="solar" name="solar" type="number" step="1" placeholder="e.g., 650" required />
+          </div>
+
+          <div class="field">
+            <label for="region">Region Type<span class="req" aria-hidden="true">*</span></label>
+            <select id="region" name="region" required>
+              <option value="" selected disabled hidden>Choose region type</option>
+              <option value="Urban">Urban</option>
+              <option value="Rural">Rural</option>
+              <option value="Coastal">Coastal</option>
+              <option value="Desert">Desert</option>
+            </select>
+          </div>
+
+          <div class="field" style="grid-column: 1 / -1; margin-bottom: 20px;">
+            <label for="prevTemp">Previous Day Temperature (°C)<span class="req" aria-hidden="true">*</span></label>
+            <input id="prevTemp" name="prevTemp" type="number" step="0.1" placeholder="e.g., 33.8" required />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Predict Heat Wave</button>
+          <button class="btn btn-gray" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+
+
+
+  <footer>Sample User Interface for Heat Wave Prediction | AI Project</footer>
 </body>
 </html>
+
+
